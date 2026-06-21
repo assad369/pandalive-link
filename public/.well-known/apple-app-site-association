@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "TODO_TEAM_ID.com.app.pandalive",
+        "appID": "TODO_TEAM_ID.com.panda.live",
         "paths": ["/liveRoom*"]
       }
     ]

@@ -8,11 +8,14 @@ import { useEffect, useState } from "react";
  * - iOS Safari: uses custom scheme directly
  * - Fallback: shows "Open in App" button after a short delay
  */
-export default function RedirectHandler({ id }: { id: string }) {
+export default function RedirectHandler({ query }: { query: string }) {
   const [showFallback, setShowFallback] = useState(false);
 
-  const intentUrl = `intent://liveRoom?id=${id}#Intent;scheme=pandalive;package=com.app.pandalive;end`;
-  const customSchemeUrl = `pandalive://liveRoom?id=${id}`;
+  // Forward the full query string (id, liveId, hostUserId, hostUserName,
+  // hostUserPhotoUrl) into the app so it can join the room and render host info.
+  const suffix = query ? `?${query}` : "";
+  const intentUrl = `intent://liveRoom${suffix}#Intent;scheme=pandalive;package=com.panda.live;end`;
+  const customSchemeUrl = `pandalive://liveRoom${suffix}`;
 
   useEffect(() => {
     const ua = navigator.userAgent.toLowerCase();

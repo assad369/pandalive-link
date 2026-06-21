@@ -3,9 +3,9 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.app.pandalive",
+      "package_name": "com.panda.live",
       "sha256_cert_fingerprints": [
-        "6E:B4:9A:38:DC:8F:49:69:B9:08:D5:E0:16:1C:D1:ED:9A:08:0C:49:8C:C6:3C:20:81:AF:74:E2:AF:9A:F7:C4",
+        "60:FC:7A:FC:8C:4C:1B:E2:5C:B6:E2:15:B5:EE:5B:B1:11:07:3A:31:87:F9:32:C2:AC:64:52:41:85:64:93:DC",
         "00:94:8F:D4:2A:D0:B2:0F:A5:A7:24:A8:06:D0:C0:27:61:96:8A:5B:CA:A2:A5:95:26:37:67:A8:90:5C:FD:8A"
       ]
     }

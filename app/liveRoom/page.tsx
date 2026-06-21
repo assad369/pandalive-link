@@ -1,15 +1,31 @@
 import type { Metadata } from "next";
 import RedirectHandler from "./redirect-handler";
 
-const DOMAIN = "link-pandalive.vercel.app";
+const DOMAIN = "pandalive-link.vercel.app";
 
 type Props = {
-  searchParams: Promise<{ id?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+/** Serializes the incoming search params back into a query string. */
+function toQueryString(
+  params: Record<string, string | string[] | undefined>
+): string {
+  const sp = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (Array.isArray(value)) {
+      value.forEach((v) => sp.append(key, v));
+    } else if (value !== undefined) {
+      sp.append(key, value);
+    }
+  }
+  return sp.toString();
+}
+
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { id } = await searchParams;
-  const liveUrl = `https://${DOMAIN}/liveRoom?id=${id ?? ""}`;
+  const params = await searchParams;
+  const query = toQueryString(params);
+  const liveUrl = `https://${DOMAIN}/liveRoom${query ? `?${query}` : ""}`;
 
   return {
     title: "Join Live on pandalive",
@@ -32,7 +48,9 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function LiveRoomPage({ searchParams }: Props) {
-  const { id } = await searchParams;
+  const params = await searchParams;
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
+  const query = toQueryString(params);
 
   return (
     <main
@@ -56,7 +74,7 @@ export default async function LiveRoomPage({ searchParams }: Props) {
       </p>
 
       {id ? (
-        <RedirectHandler id={id} />
+        <RedirectHandler query={query} />
       ) : (
         <p style={{ marginTop: "1rem", opacity: 0.8 }}>
           Invalid or missing live room link.
